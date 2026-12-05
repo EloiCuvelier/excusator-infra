@@ -4,10 +4,10 @@
 
 project     = "excusator"
 environment = "prod"
-owner       = "equipe_gen_ex-Cloud" 
+owner       = "equipe_gen_ex-Cloud"
 location    = "francecentral"
 
-alert_email = "eloi.cuvelier@student.junia.com" 
+alert_email = "eloi.cuvelier@student.junia.com"
 
 app_service_sku            = "B1"
 storage_replication_type   = "LRS"
