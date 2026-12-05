@@ -5,7 +5,7 @@
 project     = "excusator"
 environment = "prod"
 owner       = "equipe_gen_ex-Cloud"
-location    = "francecentral"
+location    = "norwayeast"
 
 alert_email = "eloi.cuvelier@student.junia.com"
 
