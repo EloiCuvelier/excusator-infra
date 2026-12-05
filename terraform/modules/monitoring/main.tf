@@ -85,9 +85,7 @@ resource "azurerm_application_insights_standard_web_test" "health" {
     ssl_check_enabled    = true
   }
 
-  tags = merge(var.tags, {
-    "hidden-link:${azurerm_application_insights.main.id}" = "Resource"
-  })
+  tags = var.tags
 }
 
 resource "azurerm_monitor_metric_alert" "availability" {

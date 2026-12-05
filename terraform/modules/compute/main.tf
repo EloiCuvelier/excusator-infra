@@ -100,6 +100,7 @@ resource "azurerm_linux_function_app" "worker" {
     vnet_route_all_enabled                        = true
     minimum_tls_version                           = "1.2"
     ftps_state                                    = "Disabled"
+    application_insights_connection_string        = "@Microsoft.KeyVault(SecretUri=${var.appinsights_secret_uri})"
     container_registry_use_managed_identity       = true
     container_registry_managed_identity_client_id = var.func_identity_client_id
 
@@ -125,11 +126,10 @@ resource "azurerm_linux_function_app" "worker" {
     QueueStorage__credential      = "managedidentity"
     QueueStorage__clientId        = var.func_identity_client_id
 
-    STORAGE_ACCOUNT_NAME                  = var.storage_account_name
-    BLOB_CONTAINER_NAME                   = var.container_name
-    QUEUE_NAME                            = var.queue_name
-    TABLE_NAME                            = var.table_name
-    APPLICATIONINSIGHTS_CONNECTION_STRING = "@Microsoft.KeyVault(SecretUri=${var.appinsights_secret_uri})"
+    STORAGE_ACCOUNT_NAME = var.storage_account_name
+    BLOB_CONTAINER_NAME  = var.container_name
+    QUEUE_NAME           = var.queue_name
+    TABLE_NAME           = var.table_name
   }
 
   tags = var.tags

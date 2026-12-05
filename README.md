@@ -94,9 +94,10 @@ az group delete -n rg-tfstate-excusator --yes
 
 | Symptôme | Cause probable / solution |
 |---|---|
+| `403 ForbiddenByFirewall` sur le Key Vault ou le Storage | L'IP de Cloud Shell change à chaque session : `az keyvault network-rule add -n <kv> --ip-address "$MY_IP/32"` et `az storage account network-rule add -g rg-excusator-prod --account-name <st> --ip-address "$MY_IP"`, puis relancer le plan |
 | `403 AuthorizationFailure` sur le Storage ou le Key Vault | L'IP de Cloud Shell a changé : relancer avec `MY_IP=$(curl -s https://ifconfig.me)` |
 | `RequestDisallowedByPolicy` | Une ressource n'a pas les tags `owner`, `project`, `environment` |
-| `RequestDisallowedByAzure` | Région ou SKU non autorisé par Azure for Students |
+| `RequestDisallowedByAzure` | Région non autorisée par Azure for Students. Seule `norwayeast` accepte un plan B1 sur notre abonnement |
 | Application « Application Error » après le build | Vérifier les journaux : `az webapp log tail -g $RG -n <web_app_name>` |
 | Le worker ne traite pas la file | Le NSG bloque peut-être un flux sortant : désactiver temporairement la règle `Deny-Out-Internet` pour tester |
 
