@@ -86,6 +86,10 @@ resource "azurerm_linux_function_app" "worker" {
   key_vault_reference_identity_id = var.func_identity_id
   functions_extension_version     = "~4"
 
+  # Stockage de l hote Functions via identite managee (aucune cle).
+  storage_account_name          = var.storage_account_name
+  storage_uses_managed_identity = true
+
   identity {
     type         = "UserAssigned"
     identity_ids = [var.func_identity_id]
@@ -113,9 +117,8 @@ resource "azurerm_linux_function_app" "worker" {
     AZURE_CLIENT_ID                     = var.func_identity_client_id
 
     # Stockage de l'hôte Functions via identité managée (aucune clé).
-    AzureWebJobsStorage__accountName = var.storage_account_name
-    AzureWebJobsStorage__credential  = "managedidentity"
-    AzureWebJobsStorage__clientId    = var.func_identity_client_id
+    AzureWebJobsStorage__credential = "managedidentity"
+    AzureWebJobsStorage__clientId   = var.func_identity_client_id
 
     # Connexion du déclencheur de file d'attente (nom "QueueStorage" dans le code).
     QueueStorage__queueServiceUri = "https://${var.storage_account_name}.queue.core.windows.net"
