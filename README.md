@@ -2,7 +2,7 @@
 
 Infrastructure Azure du projet **Excusator** (générateur d'excuses avec certificats officiels), décrite entièrement en Terraform.
 
-- Dépôt de l'application : `<lien vers le dépôt app>`
+- Dépôt de l'application : https://github.com/EloiCuvelier/excusator-app
 - Rapport : [`docs/`](docs/)
 
 ## Architecture
